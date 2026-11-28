@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BOUT BEZWEN STORE – Gaming, Streaming & Akseswa</title>
+  <style>
+    :root {
+      /* Nouvo Tèm Koulè pou Bout Bezwen Store */
+      --bg-main: #070b14;
+      --bg-card: #0f172a;
+      --bg-card-hover: #16223d;
+      --primary: #00a8ff;       /* Ble Elektrik */
+      --accent: #ffb800;        /* Lò / Jòn */
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-color: #1e293b;
+      --natcash-color: #ff6b00;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      padding-bottom: 80px;
+    }
+
+    /* HEADER & NOUVO LOGO */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 18px;
+      background-color: rgba(7, 11, 20, 0.95);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      background: linear-gradient(90deg, var(--accent), #ffffff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .menu-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--primary);
+      color: var(--primary);
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+
+    /* BANYÈ SLIDER */
+    .hero-container {
+      padding: 16px;
+    }
+
+    .hero-banner {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #0284c7 0%, #1e1b4b 50%, #090d16 100%);
+      border: 1px solid rgba(0, 168, 255, 0.3);
+      padding: 26px 20px;
+      min-height: 170px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      box-shadow: 0 10px 25px rgba(0, 168, 255, 0.15);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--accent);
+      color: #000;
+      font-weight: 800;
+      font-size: 0.72rem;
+      padding: 4px 10px;
+      border-radius: 20px;
+      width: fit-content;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .hero-banner h1 {
+      font-size: 1.5rem;
+      font-weight: 900;
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    .hero-banner p {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      max-width: 85%;
+    }
+
+    /* KATEGORI YO */
+    .section {
+      margin-top: 18px;
+      padding: 0 16px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .section-title::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 22px;
+      background: linear-gradient(180deg, var(--primary), var(--accent));
+      border-radius: 4px;
+    }
+
+    .see-all-btn {
+      background: rgba(0, 168, 255, 0.12);
+      color: var(--primary);
+      border: 1px solid rgba(0, 168, 255, 0.3);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* KAT PWODWI (SLIDER ORIZONTAL) */
+    .cards-row {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      scrollbar-width: none;
+    }
+    .cards-row::-webkit-scrollbar { display: none; }
+
+    .card {
+      min-width: 155px;
+      max-width: 155px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+    }
+
+    .card-icon {
+      width: 95px;
+      height: 95px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+      font-weight: 900;
+      margin-bottom: 10px;
+      color: #fff;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.4);
+    }
+
+    .card h3 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tag {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      padding: 3px 10px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+
+    .offer-btn {
+      width: 100%;
+      background: transparent;
+      border: 1px solid var(--primary);
+      color: var(--text-main);
+      padding: 7px 8px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .offer-btn:hover {
+      background: var(--primary);
+      color: #000;
+    }
+
+    /* MODAL PEMAN NATCASH */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-box {
+      background: var(--bg-card);
+      border: 1px solid var(--primary);
+      border-radius: 18px;
+      width: 100%;
+      max-width: 400px;
+      padding: 20px;
+      position: relative;
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+
+    .modal-box h2 {
+      color: var(--accent);
+      font-size: 1.2rem;
+      margin-bottom: 12px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+      text-align: left;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .form-group select, .form-group input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-main);
+      color: #fff;
+      font-size: 0.9rem;
+    }
+
+    .natcash-box {
+      background: rgba(255, 107, 0, 0.12);
+      border: 1px dashed var(--natcash-color);
+      border-radius: 12px;
+      padding: 12px;
+      margin: 14px 0;
+      text-align: center;
+    }
+
+    .natcash-number {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--natcash-color);
+      letter-spacing: 1px;
+      margin: 4px 0;
+    }
+
+    .copy-btn {
+      background: var(--natcash-color);
+      color: #fff;
+      border: none;
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 4px;
+    }
+
+    .confirm-btn {
+      width: 100%;
+      background: linear-gradient(90deg, var(--primary), #0284c7);
+      color: #fff;
+      border: none;
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* BOUTON CHAT FLOTAN */
+    .floating-chat {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #000;
+      border: none;
+      font-size: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 20px rgba(0, 168, 255, 0.45);
+      cursor: pointer;
+      z-index: 150;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER AK NOUVO LOGO SVG -->
+  <header>
+    <a href="#" class="brand">
+      <!-- Nouvo Logo SVG Bout Bezwen Store -->
+      <svg width="38" height="38" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="64" height="64" rx="16" fill="url(#bbz_grad)"/>
+        <path d="M18 18H34C38.4 18 42 21.1 42 25C42 27.6 40.3 29.8 37.8 30.9C41.1 31.9 43.5 34.6 43.5 38C43.5 42.4 39.6 46 34.5 46H18V18Z" stroke="#070B14" stroke-width="5" stroke-linejoin="round"/>
+        <circle cx="48" cy="18" r="5" fill="#FFB800"/>
+        <defs>
+          <linearGradient id="bbz_grad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#00A8FF"/>
+            <stop offset="1" stop-color="#0055FF"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <span class="brand-title">BOUT BEZWEN STORE</span>
+    </a>
+    <button class="menu-btn" onclick="openOrderModal('Rechaj Rapid')">☰</button>
+  </header>
+
+  <!-- BANYÈ PWOMOSYON -->
+  <div class="hero-container">
+    <div class="hero-banner">
+      <span class="hero-badge">⚡ Livrezon Rapid 24/7</span>
+      <h1>eFOOTBALL & FREE FIRE</h1>
+      <p>Rechaje kont ou an Goud fasil ak <strong>NatCash</strong> san tèt chaje!</p>
+    </div>
+  </div>
+
+  <!-- SEKSIYON 1 : GAMING -->
+  <section class="section">
+    <div class="section-header">
+      <h2 class="section-title">Gaming</h2>
+      <button class="see-all-btn">Voir tout →</button>
+    </div>
+
+    <div class="cards-row">
+      <div class="card">
+        <div class="card-icon" style="background: linear-gradient(135deg, #dc2626, #7f1d1d);">FF</div>
+        <h3>Free Fire</h3>
+        <span class="tag">Gaming</span>
+        <button class="offer-btn" onclick="openOrderModal('Free Fire (Diamants)')">▶ Nos Offres →</button>
+      </div>
+
+      <div class="card">
+        <div class="card-icon" style="background: linear-gradient(135deg, #d97706, #78350f);">PUBG</div>
+        <h3>PUBG Mobile</h3>
+        <span class="tag">Gaming</span>
+        <button class="offer-btn" onclick="openOrderModal('PUBG Mobile (UC)')">▶ Nos Offres →</button>
+      </div>
+
+      <div class="card">
+        <div class="card-icon" style="background: linear-gradient(135deg, #16a34a, #14532d);">DLS</div>
+        <h3>Saison Pass DLS</h3>
+        <span class="tag">Gaming</span>
+        <button class="offer-btn" onclick="openOrderModal('Saison Pass DLS')">▶ Nos Offres →</button>
+      </div>
+
+      <div class="card">
+        <div class="card-icon" style="background: linear-gradient(135deg, #2563eb, #1e3a8a);">eFB</div>
+        <h3>eFootball Coins</h3>
+        <span class="tag">Gaming</span>
+        <button class="offer-btn" onclick="openOrderModal('eFootball Coins')">▶ Nos Offres →</button>
+      </div>
+
+      <div class="card">
+        <div class="card-icon" style="background: linear-gradient(135deg, #4f46e5, #1e1b4b);">COD</div>
+        <h3>Call of Duty</h3>
+        <span class="tag">Gaming</span>
+        <button class="offer-btn" onclick="openOrderModal('Call of Duty Mobile')">▶ Nos Offres →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEKSIYON 2 : STREAMING -->
+  <section class="section">
+    <div class="section-header">
+      <h2 class="section-title">Streaming</h2>
+      <button class="see-all-btn">Voir tout →</button>
+    </div>
+
+    <div class="cards-row">
+      <div class="card">
+        <div class="card-icon" style="background: linear-gradient(135deg, #ea580c, #7c2d12);">CR</div>
+        <h3>Crunchyroll</h3>
+        <span class="tag">Streaming</span>
+        <button class="offer-btn" onclick="openOrderModal('Crunchyroll VIP')">▶ Nos Offres →</button>
+      </div>
+
+      <div class="card">
+        <div class="card-icon" style="background: linear-gradient(135deg, #e11d48, #881337);">N</div>
+        <h3>Netflix</h3>
+        <span class="tag">Streaming</span>
+        <button class="offer-btn" onclick="openOrderModal('Netflix 1 Mwa')">▶ Nos Offres →</button>
+      </div>
+
+      <div class="card">
+        <div class="card-icon" style="background: linear-gradient(135deg, #0284c7, #0c4a6e);">PV</div>
+        <h3>Prime Video</h3>
+        <span class="tag">Streaming</span>
+        <button class="offer-btn" onclick="openOrderModal('Prime Video')">▶ Nos Offres →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEKSIYON 3 : AKSESWA TELEFÒN & GAMING -->
+  <section class="section">
+    <div class="section-header">
+      <h2 class="section-title">Akseswa & Pyès</h2>
+      <button class="see-all-btn">Voir tout →</button>
+    </div>
+
+    <div class="cards-row">
+      <div class="card">
+        <div class="card-icon" style="background: linear-gradient(135deg, #0ea5e9, #0369a1);">❄️</div>
+        <h3>Phone Cooler</h3>
+        <span class="tag">Akseswa</span>
+        <button class="offer-btn" onclick="openOrderModal('Phone Cooler Gaming')">▶ Nos Offres →</button>
+      </div>
+
+      <div class="card">
+        <div class="card-icon" style="background: linear-gradient(135deg, #eab308, #713f12);">🎮</div>
+        <h3>Triggers & Manèt</h3>
+        <span class="tag">Akseswa</span>
+        <button class="offer-btn" onclick="openOrderModal('Triggers Free Fire')">▶ Nos Offres →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL PEMAN NATCASH -->
+  <div class="modal-overlay" id="orderModal">
+    <div class="modal-box">
+      <button class="close-modal" onclick="closeOrderModal()">×</button>
+      <h2 id="modalProductTitle">Kòmande Pwodwi</h2>
+
+      <div class="form-group">
+        <label>Chwazi Òf / Pri (HTG):</label>
+        <select id="offerSelect">
+          <option value="Ti Pakè - 250 HTG">Ti Pakè — 250 HTG</option>
+          <option value="Mwayen Pakè - 750 HTG">Mwayen Pakè — 750 HTG</option>
+          <option value="Gwo Pakè / Pass - 1,500 HTG">Gwo Pakè / Pass — 1,500 HTG</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>ID Jwèt ou oswa Imèl Kont ou:</label>
+        <input type="text" id="playerIdInput" placeholder="Ex: 123456789" />
+      </div>
+
+      <div class="natcash-box">
+        <div style="font-size: 0.8rem; color: #cbd5e1;">Fè depo <strong>NatCash</strong> sou nimewo sa a:</div>
+        <div class="natcash-number" id="natcashNum">40372842</div>
+        <div style="font-size: 0.75rem; color: var(--accent);">Bout Bezwen Store</div>
+        <button class="copy-btn" onclick="copyNatcash()">📋 Kopye Nimewo NatCash</button>
+      </div>
+
+      <div class="form-group">
+        <label>Nimewo Referans Tranzaksyon NatCash la:</label>
+        <input type="text" id="txRefInput" placeholder="Mete kòd konfimasyon NatCash la..." />
+      </div>
+
+      <button class="confirm-btn" onclick="submitOrder()">✅ Konfime Kòmand lan</button>
+    </div>
+  </div>
+
+  <!-- BOUTON CHAT FLOTAN -->
+  <button class="floating-chat" onclick="openOrderModal('Sipò Kliyan')" title="Kontakte nou">💬</button>
+
+  <script>
+    function openOrderModal(productName) {
+      document.getElementById('modalProductTitle').innerText = productName;
+      document.getElementById('orderModal').style.display = 'flex';
+    }
+
+    function closeOrderModal() {
+      document.getElementById('orderModal').style.display = 'none';
+    }
+
+    function copyNatcash() {
+      navigator.clipboard.writeText('40372842');
+      alert('Nimewo NatCash 40372842 kopye!');
+    }
+
+    function submitOrder() {
+      const prod = document.getElementById('modalProductTitle').innerText;
+      const offer = document.getElementById('offerSelect').value;
+      const playerId = document.getElementById('playerIdInput').value;
+      const txRef = document.getElementById('txRefInput').value;
+
+      if (!playerId || !txRef) {
+        alert('Tanpri ranpli ID jwèt ou ak nimewo tranzaksyon NatCash la.');
+        return;
+      }
+
+      alert(
+        'Mèsi! Kòmand ou anrejistre pou BOUT BEZWEN STORE:\n' +
+        '• Pwodwi: ' + prod + '\n' +
+        '• Òf: ' + offer + '\n' +
+        '• ID: ' + playerId + '\n' +
+        '• Ref NatCash (40372842): ' + txRef
+      );
+      closeOrderModal();
+    }
+  </script>
+</body>
+</html>
